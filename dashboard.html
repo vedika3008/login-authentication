@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Secured Area</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-body">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Dashboard</span>
+            </div>
+            <div class="nav-user">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=User&background=random" alt="User" class="user-avatar">
+                    <span id="userName">Loading...</span>
+                </div>
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li class="active"><a href="#"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="#"><i class="fas fa-user"></i> Profile</a></li>
+                <li><a href="#"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="#"><i class="fas fa-file"></i> Documents</a></li>
+                <li><a href="#"><i class="fas fa-envelope"></i> Messages</a></li>
+                <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="welcome-banner">
+                <h1>Welcome to Your Secure Dashboard</h1>
+                <p>This is a protected area. Only authenticated users can access this page.</p>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #4CAF50;">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3>Login Status</h3>
+                    <p id="loginStatus">Authenticated</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #2196F3;">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Session Time</h3>
+                    <p id="sessionTime">15 minutes</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #FF9800;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Security Level</h3>
+                    <p>High</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background-color: #9C27B0;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <h3>Last Login</h3>
+                    <p id="lastLogin">Just now</p>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-sign-in-alt activity-icon success"></i>
+                        <div class="activity-details">
+                            <h4>Successful Login</h4>
+                            <p>You logged in to your account</p>
+                            <span class="activity-time">2 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-shield-alt activity-icon warning"></i>
+                        <div class="activity-details">
+                            <h4>Security Check</h4>
+                            <p>Session security verified</p>
+                            <span class="activity-time">5 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-user activity-icon info"></i>
+                        <div class="activity-details">
+                            <h4>Profile Updated</h4>
+                            <p>Your profile information was updated</p>
+                            <span class="activity-time">1 day ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2>Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn">
+                        <i class="fas fa-edit"></i>
+                        <span>Edit Profile</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-key"></i>
+                        <span>Change Password</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </button>
+                    <button class="action-btn">
+                        <i class="fas fa-download"></i>
+                        <span>Export Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="security-notice">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p>For your security, please remember to log out when you're done, especially on shared computers.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Session Timer Modal -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <h2>Session Timeout Warning</h2>
+            <p>Your session will expire in <span id="countdown">60</span> seconds.</p>
+            <p>Do you want to continue your session?</p>
+            <div class="modal-buttons">
+                <button id="extendSession" class="btn-primary">Stay Logged In</button>
+                <button id="logoutNow" class="btn-secondary">Logout Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
